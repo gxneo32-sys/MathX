@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathX</title>
+
+<style>
+:root{
+  --accent:#3b82f6;
+  --bg:#0b1020;
+  --card:#151d30;
+  --input:#202b40;
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:15px;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.2s;
+}
+h1{text-align:center;color:var(--accent)}
+h2{font-size:20px;color:var(--accent)}
+h3{font-size:16px}
+.card{
+  background:var(--card);
+  padding:15px;
+  border-radius:15px;
+  margin:15px 0;
+  border:1px solid #26334b;
+}
+input,select,textarea,button{
+  width:100%;
+  padding:12px;
+  margin:6px 0;
+  border-radius:9px;
+  border:1px solid #334155;
+  font-size:15px;
+}
+input,select,textarea{
+  background:var(--input);
+  color:var(--text);
+}
+button{
+  background:var(--accent);
+  color:white;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:active{opacity:.7}
+.result{
+  background:var(--input);
+  padding:12px;
+  border-radius:9px;
+  margin-top:8px;
+  overflow-wrap:anywhere;
+}
+small{color:var(--muted)}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.result:empty{display:none}
+hr{border:0;border-top:1px solid #334155}
+body[data-theme="red"]{--accent:#ef4444}
+body[data-theme="blue"]{--accent:#3b82f6}
+body[data-theme="cyan"]{--accent:#06b6d4}
+body[data-theme="yellow"]{--accent:#eab308}
+body[data-theme="purple"]{--accent:#a855f7}
+body[data-theme="pink"]{--accent:#ec4899}
+body[data-theme="green"]{--accent:#22c55e}
+body[data-theme="brown"]{--accent:#b77946}
+body[data-theme="black"]{
+  --bg:#000;--card:#111;--input:#222;
+}
+body[data-theme="white"]{
+  --bg:#f1f5f9;--card:#fff;--input:#e2e8f0;
+  --text:#111827;--muted:#555;
+}
+body[data-theme="white"] .result{
+  border:1px solid #ccc;
+}
+@media(max-width:450px){
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<h1>MathX Calculator</h1>
+<p style="text-align:center"><small>Multifunction Mathematical Calculator</small></p>
+
+<!-- 1 ARITMETIKA -->
+<div class="card">
+<h2>1. Aritmetika</h2>
+<input id="arith" placeholder="Contoh: 5+7*2 atau sqrt(25)">
+<button onclick="arithmetic()">Hitung</button>
+<div class="result" id="r1"></div>
+<small>Operator: + - * / ^ % dan fungsi sqrt(), sin(), cos(), tan()</small>
+</div>
+
+<!-- 2 PECAHAN -->
+<div class="card">
+<h2>2. Pecahan</h2>
+<div class="grid">
+<input id="fa" type="number" placeholder="Pembilang 1">
+<input id="fb" type="number" placeholder="Penyebut 1">
+<input id="fc" type="number" placeholder="Pembilang 2">
+<input id="fd" type="number" placeholder="Penyebut 2">
+</div>
+<select id="fop">
+<option value="+">Tambah</option>
+<option value="-">Kurang</option>
+<option value="*">Kali</option>
+<option value="/">Bagi</option>
+</select>
+<button onclick="fraction()">Hitung pecahan</button>
+<div class="result" id="r2"></div>
+</div>
+
+<!-- 3 LINGKARAN -->
+<div class="card">
+<h2>3. Lingkaran</h2>
+<input id="circleR" type="number" placeholder="Jari-jari">
+<button onclick="circle()">Hitung</button>
+<div class="result" id="r3"></div>
+</div>
+
+<!-- 4 TRIGONOMETRI -->
+<div class="card">
+<h2>4. Trigonometri</h2>
+<input id="trigX" type="number" placeholder="Sudut dalam derajat">
+<select id="trigF">
+<option value="sin">Sin</option>
+<option value="cos">Cos</option>
+<option value="tan">Tan</option>
+</select>
+<button onclick="trig()">Hitung</button>
+<div class="result" id="r4"></div>
+</div>
+
+<!-- 5 MASSA -->
+<div class="card">
+<h2>5. Konversi Massa</h2>
+<input id="massV" type="number" placeholder="Nilai massa">
+<select id="massA"></select>
+<select id="massB"></select>
+<button onclick="mass()">Konversi</button>
+<div class="result" id="r5"></div>
+</div>
+
+<!-- 6 PANJANG -->
+<div class="card">
+<h2>6. Konversi Panjang</h2>
+<input id="lenV" type="number" placeholder="Nilai panjang">
+<select id="lenA"></select>
+<select id="lenB"></select>
+<button onclick="lengthConvert()">Konversi</button>
+<div class="result" id="r6"></div>
+</div>
+
+<!-- 7 WAKTU -->
+<div class="card">
+<h2>7. Konversi Waktu</h2>
+<input id="timeV" type="number" placeholder="Nilai waktu">
+<select id="timeA">
+<option value="1">Detik</option>
+<option value="60">Menit</option>
+<option value="3600">Jam</option>
+<option value="86400">Hari</option>
+<option value="604800">Minggu</option>
+<option value="2592000">30 Hari</option>
+<option value="31536000">365 Hari</option>
+</select>
+<select id="timeB">
+<option value="1">Detik</option>
+<option value="60">Menit</option>
+<option value="3600">Jam</option>
+<option value="86400">Hari</option>
+<option value="604800">Minggu</option>
+<option value="2592000">30 Hari</option>
+<option value="31536000">365 Hari</option>
+</select>
+<button onclick="timeConvert()">Konversi</button>
+<div class="result" id="r7"></div>
+</div>
+
+<!-- 8 SIGMA -->
+<div class="card">
+<h2>8. Sigma (Σ)</h2>
+<input id="sigA" type="number" placeholder="Batas bawah">
+<input id="sigB" type="number" placeholder="Batas atas">
+<input id="sigC" type="number" placeholder="Koefisien i (a)">
+<input id="sigD" type="number" placeholder="Konstanta (b)">
+<p><small>Rumus: ai + b. Contoh 2i + 3.</small></p>
+<button onclick="sigma()">Hitung Sigma</button>
+<div class="result" id="r8"></div>
+</div>
+
+<!-- 9 KALKULUS -->
+<div class="card">
+<h2>9. Kalkulus (Turunan Numerik)</h2>
+<input id="calX" type="number" placeholder="Nilai x">
+<input id="calF" placeholder="Fungsi, contoh x^2">
+<button onclick="derivative()">Hitung turunan</button>
+<div class="result" id="r9"></div>
+<small>Metode pendekatan numerik (central difference).</small>
+</div>
+
+<!-- 10 KPK FPB -->
+<div class="card">
+<h2>10. KPK dan FPB</h2>
+<input id="kpkA" type="number" placeholder="Bilangan pertama">
+<input id="kpkB" type="number" placeholder="Bilangan kedua">
+<button onclick="kpkfpb()">Hitung KPK dan FPB</button>
+<div class="result" id="r10"></div>
+</div>
+
+<!-- 11 LINIER -->
+<div class="card">
+<h2>11. Linier</h2>
+<p>Persamaan y = mx + c</p>
+<input id="linM" type="number" placeholder="Gradien (m)">
+<input id="linC" type="number" placeholder="Konstanta (c)">
+<input id="linX" type="number" placeholder="Nilai x">
+<button onclick="linear()">Hitung y</button>
+<div class="result" id="r11"></div>
+</div>
+
+<!-- 12 KOORDINAT -->
+<div class="card">
+<h2>12. Koordinat</h2>
+<div class="grid">
+<input id="x1" type="number" placeholder="x1">
+<input id="y1" type="number" placeholder="y1">
+<input id="x2" type="number" placeholder="x2">
+<input id="y2" type="number" placeholder="y2">
+</div>
+<button onclick="coordinate()">Hitung jarak dan titik tengah</button>
+<div class="result" id="r12"></div>
+</div>
+
+<!-- 13 BANGUN DATAR -->
+<div class="card">
+<h2>13. Bangun Datar</h2>
+<select id="plane">
+<option value="square">Persegi</option>
+<option value="rectangle">Persegi panjang</option>
+<option value="triangle">Segitiga</option>
+<option value="parallelogram">Jajar genjang</option>
+<option value="trapezoid">Trapesium</option>
+<option value="rhombus">Belah ketupat</option>
+<option value="kite">Layang-layang</option>
+</select>
+<input id="pA" type="number" placeholder="Sisi / alas / diagonal 1">
+<input id="pB" type="number" placeholder="Lebar / tinggi / diagonal 2">
+<input id="pC" type="number" placeholder="Sisi tambahan (opsional)">
+<input id="pD" type="number" placeholder="Sisi tambahan (opsional)">
+<button onclick="planeCalc()">Hitung luas</button>
+<div class="result" id="r13"></div>
+</div>
+
+<!-- 14 BANGUN RUANG -->
+<div class="card">
+<h2>14. Bangun Ruang</h2>
+<select id="solid">
+<option value="cube">Kubus</option>
+<option value="cuboid">Balok</option>
+<option value="sphere">Bola</option>
+<option value="cylinder">Tabung</option>
+<option value="cone">Kerucut</option>
+<option value="pyramid">Piramida</option>
+</select>
+<input id="sA" type="number" placeholder="Sisi / panjang / radius">
+<input id="sB" type="number" placeholder="Lebar / tinggi">
+<input id="sC" type="number" placeholder="Tinggi untuk balok / lainnya">
+<button onclick="solidCalc()">Hitung volume</button>
+<div class="result" id="r14"></div>
+</div>
+
+<!-- 15 KECEPATAN -->
+<div class="card">
+<h2>15. Kecepatan</h2>
+<input id="speedD" type="number" placeholder="Jarak (meter)">
+<input id="speedT" type="number" placeholder="Waktu (detik)">
+<button onclick="speed()">Hitung kecepatan</button>
+<div class="result" id="r15"></div>
+</div>
+
+<!-- 16 HUGE NUMBERS -->
+<div class="card">
+<h2>16. Huge Number Explorer</h2>
+<input id="hnsearch" placeholder="Cari nama angka..." oninput="hugeSearch()">
+<div class="result" id="r16"></div>
+</div>
+
+<!-- 17 SETTINGS -->
+<div class="card">
+<h2>17. Pengaturan MathX</h2>
+<h3>Custom Color</h3>
+<select id="themeSelect" onchange="changeTheme()">
+<option value="red">Merah</option>
+<option value="blue">Biru</option>
+<option value="cyan">Cyan</option>
+<option value="yellow">Kuning</option>
+<option value="purple">Ungu</option>
+<option value="pink">Pink</option>
+<option value="black">Black</option>
+<option value="white">White</option>
+<option value="green">Hijau</option>
+<option value="brown">Coklat</option>
+</select>
+
+<h3>Saran Tambahan</h3>
+<textarea id="suggestion" rows="4" placeholder="Tulis saran fitur MathX di sini..."></textarea>
+<button onclick="sendSuggestion()">Simpan saran</button>
+<div class="result" id="r17"></div>
+
+<h3>Reset Tema</h3>
+<button onclick="resetTheme()">Reset ke warna awal</button>
+</div>
+
+<footer style="text-align:center;padding:20px">
+<small>MathX • Mathematical tools</small>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const out=(id,v)=>$(id).innerHTML=v;
+const fmt=n=>Number.isFinite(n)?Number(n.toPrecision(12)).toString():String(n);
+
+function safeMath(expr,x){
+  let s=String(expr).replace(/\s/g,"").replace(/,/g,".");
+  s=s.replace(/\^/g,"**");
+  s=s.replace(/\bpi\b/gi,"Math.PI")
+       .replace(/\be\b/g,"Math.E")
+       .replace(/\bsqrt\(/g,"Math.sqrt(")
+       .replace(/\bsin\(/g,"Math.sin(")
+       .replace(/\bcos\(/g,"Math.cos(")
+       .replace(/\btan\(/g,"Math.tan(")
+       .replace(/\blog\(/g,"Math.log10(")
+       .replace(/\bln\(/g,"Math.log(")
+       .replace(/\babs\(/g,"Math.abs(")
+       .replace(/\bfloor\(/g,"Math.floor(")
+       .replace(/\bceil\(/g,"Math.ceil(")
+       .replace(/\bround\(/g,"Math.round(");
+  if(!/^[0-9x+\-*/().% MathPIEabcdefghijklmnopqrstuvwxyz_]+$/i.test(s))
+    throw Error("Ekspresi tidak valid");
+  if(/Math\.(?!sqrt|sin|cos|tan|log10|log|abs|floor|ceil|round|PI|E)[a-z]+/i.test(s))
+    throw Error("Fungsi tidak diizinkan");
+  return Function("x","return ("+s+")")(x);
+}
+
+function arithmetic(){
+ try{
+  out("r1",fmt(safeMath($("arith").value,0)));
+ }catch(e){out("r1",e.message)}
+}
+
+function fraction(){
+ let a=+$("fa").value,b=+$("fb").value,
+ c=+$("fc").value,d=+$("fd").value;
+ if(!b||!d){out("r2","Penyebut tidak boleh nol.");return}
+ let op=$("fop").value,n,den;
+ if(op==="+"){n=a*d+c*b;den=b*d}
+ else if(op==="-"){n=a*d-c*b;den=b*d}
+ else if(op==="*"){n=a*c;den=b*d}
+ else{n=a*d;den=b*c}
+ if(den===0){out("r2","Pembagian tidak valid.");return}
+ out("r2",`Hasil: ${fmt(n/den)}<br>Fraction: ${n}/${den}`);
+}
+
+function circle(){
+ let r=+$("circleR").value;
+ if(r<0){out("r3","Radius tidak valid.");return}
+ out("r3",`Luas: ${fmt(Math.PI*r*r)}<br>Keliling: ${fmt(2*Math.PI*r)}`);
+}
+
+function trig(){
+ let x=+$("trigX").value*Math.PI/180;
+ let f=$("trigF").value;
+ let n=Math[f](x);
+ out("r4",`${f} = ${fmt(n)}`);
+}
+
+const massUnits=["kg","hg","dag","g","dg","cg","mg","µg","ng"];
+const massFactor=[1e3,1e2,1e1,1,1e-1,1e-2,1e-3,1e-6,1e-9];
+const lengthUnits=["km","hm","dam","m","dm","cm","mm","µm","nm"];
+const lengthFactor=[1e3,1e2,1e1,1,1e-1,1e-2,1e-3,1e-6,1e-9];
+
+function fillUnits(id,units){
+ $(id).innerHTML=units.map(x=>`<option>${x}</option>`).join("");
+}
+fillUnits("massA",massUnits);
+fillUnits("massB",massUnits);
+fillUnits("lenA",lengthUnits);
+fillUnits("lenB",lengthUnits);
+
+function mass(){
+ let v=+$("massV").value;
+ let a=massUnits.indexOf($("massA").value);
+ let b=massUnits.indexOf($("massB").value);
+ out("r5",fmt(v*massFactor[a]/massFactor[b])+" "+massUnits[b]);
+}
+
+function lengthConvert(){
+ let v=+$("lenV").value;
+ let a=lengthUnits.indexOf($("lenA").value);
+ let b=lengthUnits.indexOf($("lenB").value);
+ out("r6",fmt(v*lengthFactor[a]/lengthFactor[b])+" "+lengthUnits[b]);
+}
+
+function timeConvert(){
+ let v=+$("timeV").value;
+ let a=+$("timeA").value;
+ let b=+$("timeB").value;
+ out("r7",fmt(v*a/b));
+}
+
+function sigma(){
+ let a=+$("sigA").value,b=+$("sigB").value,
+ c=+$("sigC").value,d=+$("sigD").value;
+ if(b<a){out("r8","Batas atas harus lebih besar atau sama dengan batas bawah.");return}
+ if(b-a>100000){out("r8","Batas terlalu besar.");return}
+ let total=0,terms=[];
+ for(let i=a;i<=b;i++){
+  let t=c*i+d;
+  total+=t;
+  terms.push(`${i}: ${fmt(t)}`);
+ }
+ out("r8",`Σ = ${fmt(total)}<hr>${terms.join("<br>")}`);
+}
+
+function derivative(){
+ let x=+$("calX").value;
+ let f=$("calF").value;
+ try{
+  let h=1e-5;
+  let y1=safeMath(f,x+h),y2=safeMath(f,x-h);
+  out("r9",`f'(${x}) ≈ ${fmt((y1-y2)/(2*h))}`);
+ }catch(e){out("r9",e.message)}
+}
+
+function gcd(a,b){
+ a=Math.abs(a);b=Math.abs(b);
+ while(b){let t=b;b=a%b;a=t}
+ return a;
+}
+function kpkfpb(){
+ let a=+$("kpkA").value,b=+$("kpkB").value;
+ if(!a||!b){out("r10","Masukkan bilangan bukan nol.");return}
+ let g=gcd(a,b);
+ out("r10",`FPB: ${g}<br>KPK: ${Math.abs(a*b)/g}`);
+}
+
+function linear(){
+ let m=+$("linM").value,c=+$("linC").value,x=+$("linX").value;
+ out("r11",`y = ${fmt(m*x+c)}`);
+}
+
+function coordinate(){
+ let x1=+$("x1").value,y1=+$("y1").value,
+ x2=+$("x2").value,y2=+$("y2").value;
+ let dist=Math.hypot(x2-x1,y2-y1);
+ out("r12",`Jarak: ${fmt(dist)}<br>Titik tengah: (${fmt((x1+x2)/2)}, ${fmt((y1+y2)/2)})`);
+}
+
+function planeCalc(){
+ let a=+$("pA").value,b=+$("pB").value,
+ c=+$("pC").value,d=+$("pD").value;
+ let type=$("plane").value,area;
+ switch(type){
+  case"square":area=a*a;break;
+  case"rectangle":area=a*b;break;
+  case"triangle":area=a*b/2;break;
+  case"parallelogram":area=a*b;break;
+  case"trapezoid":area=(a+b)*c/2;break;
+  case"rhombus":area=a*b/2;break;
+  case"kite":area=a*b/2;break;
+ }
+ out("r13",`Luas: ${fmt(area)}`);
+}
+
+function solidCalc(){
+ let a=+$("sA").value,b=+$("sB").value,
+ c=+$("sC").value,type=$("solid").value,v;
+ switch(type){
+  case"cube":v=a**3;break;
+  case"cuboid":v=a*b*c;break;
+  case"sphere":v=4*Math.PI*a**3/3;break;
+  case"cylinder":v=Math.PI*a*a*b;break;
+  case"cone":v=Math.PI*a*a*b/3;break;
+  case"pyramid":v=a*b*c/3;break;
+ }
+ out("r14",`Volume: ${fmt(v)}`);
+}
+
+function speed(){
+ let d=+$("speedD").value,t=+$("speedT").value;
+ if(t<=0){out("r15","Waktu harus lebih dari nol.");return}
+ let v=d/t;
+ out("r15",`${fmt(v)} m/s<br>${fmt(v*3.6)} km/jam`);
+}
+
+const hugeNumbers=[
+["One","10^0"],["Ten","10^1"],["Hundred","10^2"],
+["Thousand","10^3"],["Million","10^6"],
+["Billion","10^9"],["Trillion","10^12"],
+["Quadrillion","10^15"],["Quintillion","10^18"],
+["Sextillion","10^21"],["Septillion","10^24"],
+["Octillion","10^27"],["Nonillion","10^30"],
+["Decillion","10^33"],["Undecillion","10^36"],
+["Duodecillion","10^39"],["Tredecillion","10^42"],
+["Quattuordecillion","10^45"],["Quindecillion","10^48"],
+["Sexdecillion","10^51"],["Septendecillion","10^54"],
+["Octodecillion","10^57"],["Novemdecillion","10^60"],
+["Vigintillion","10^63"],["Unvigintillion","10^66"],
+["Duovigintillion","10^69"],["Trevigintillion","10^72"],
+["Quattuorvigintillion","10^75"],["Quinvigintillion","10^78"],
+["Sexvigintillion","10^81"],["Septenvigintillion","10^84"],
+["Octovigintillion","10^87"],["Novemvigintillion","10^90"],
+["Trigintillion","10^93"],["Centillion","10^303"],
+["Googol","10^100"],["Googolplex","10^(10^100)"],
+["Graham's Number","G (notasi khusus)"],
+["TREE(3)","TREE(3)"],["Rayo's Number","Rayo's Number"]
+];
+
+function hugeSearch(){
+ let q=$("hnsearch").value.toLowerCase();
+ let data=hugeNumbers.filter(x=>x[0].toLowerCase().includes(q));
+ out("r16",data.length?
+ data.map(x=>`<b>${x[0]}</b> = ${x[1]}`).join("<br>"):
+ "Tidak ditemukan");
+}
+hugeSearch();
+
+function changeTheme(){
+ let t=$("themeSelect").value;
+ document.body.dataset.theme=t;
+ localStorage.setItem("mathxTheme",t);
+}
+
+function resetTheme(){
+ document.body.dataset.theme="blue";
+ $("themeSelect").value="blue";
+ localStorage.setItem("mathxTheme","blue");
+}
+
+function sendSuggestion(){
+ let s=$("suggestion").value.trim();
+ if(!s){out("r17","Tulis saran dulu.");return}
+ localStorage.setItem("mathxSuggestion",s);
+ out("r17","Saran tersimpan di perangkat lu.");
+}
+
+(function(){
+ let t=localStorage.getItem("mathxTheme")||"blue";
+ document.body.dataset.theme=t;
+ $("themeSelect").value=t;
+ let s=localStorage.getItem("mathxSuggestion");
+ if(s){
+  $("suggestion").value=s;
+  out("r17","Saran sebelumnya tersimpan.");
+ }
+})();
+</script>
+</body>
+</html>
